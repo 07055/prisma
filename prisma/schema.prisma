@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Department{
+  id String @id @map("EmployeeId")
+  departmentname String @map("department")
+  location String @map ("Location")
+  employee Employee[]
+
+@@map("Department")
+}
+
+model Employee{
+  id String @id @default(uuid())@map("ID")
+  firstName String @map("FirstName")
+  lastname String @map("LastName")
+  email String @unique @map("EmailAdress")
+  salary Decimal @map ("salary")
+  departmentid String @map("DepartmentId")
+  department Department  @relation(fields: [departmentid],references: [id])
+
+  @@map("Employee")
+}
+
+
